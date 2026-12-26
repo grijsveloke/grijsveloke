@@ -1,0 +1,33 @@
+media: {input: media, output: /media}
+content:
+  - name: site
+    label: Website
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - {name: logo, label: Logo, type: image}
+      - {name: behold_id, label: Instagram widget (Behold feed-id), type: string}
+      - {name: onderhoud, label: Onderhoud tekst, type: text}
+      - name: tabel
+        label: Onderhoudstabel
+        type: object
+        list: true
+        fields:
+          - {name: taak, type: string}
+          - {name: medium, label: Ook in medium, type: boolean}
+      - {name: carbon, label: Carbon tekst, type: text}
+      - {name: carbon_fotos, label: Carbon foto's, type: image, list: true}
+      - {name: wielbouw, label: Wielbouw tekst, type: text}
+      - name: wielen
+        label: Wielen (per categorie bij elkaar houden)
+        type: object
+        list: true
+        fields:
+          - {name: categorie, type: string}
+          - {name: naam, type: string}
+          - {name: tekst, type: text}
+          - {name: prijs, type: string}
+          - {name: fotos, label: Foto's, type: image, list: true}
+      - {name: contact, label: Contact tekst, type: text}
+      - {name: contact_fotos, label: Contact foto's, type: image, list: true}
