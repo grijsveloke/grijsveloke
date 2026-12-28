@@ -3,16 +3,21 @@ const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g
 const txt=s=>e(s).split(/\n\n+/).map(b=>b.startsWith('## ')?`<h2>${b.slice(3)}</h2>`:b.startsWith('- ')?`<ul>${b.split('\n').map(l=>`<li>${l.slice(2)}</li>`).join('')}</ul>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
 const fotos=a=>`<div class="f">${(a||[]).map(f=>`<img src="${e(f)}" alt="" loading="lazy">`).join('')}</div>`;
 const form=(o,files)=>`<form action="https://formsubmit.co/grijsveloke@gmail.com" method="POST" ${files?'enctype="multipart/form-data"':''}><input name="Naam" placeholder="Naam" required><input type="email" name="email" placeholder="E-mail" required><input name="_subject" placeholder="Onderwerp" value="${o}"><textarea name="Bericht" placeholder="Bericht" rows="5" required></textarea>${files?"<label>foto's uploaden (samen max. 10 MB)"+[1,2,3].map(i=>`<input type="file" name="foto${i}" accept="image/*">`).join('')+'</label>':''}<button>Verzenden</button></form>`;
+const card=(k,f)=>`<a class="card" href="#${k}">${f?`<img src="${e(f)}" alt="">`:''}<h3>${M[k]} →</h3></a>`;
 let d;
 function show(){
  let p=location.hash.slice(1);if(!M[p])p='nieuws';
  document.querySelector('header').innerHTML=`<a href="#nieuws">${d.logo?`<img src="${e(d.logo)}" alt="Grijsveloke">`:'<b>Grijsveloke</b>'}</a><nav>${Object.keys(M).map(k=>`<a href="#${k}" class="${k==p?'on':''}">${M[k]}</a>`).join('')}</nav>`;
- let h=`<h1>${M[p]}</h1>`;
- if(p=='nieuws')h+=d.behold_id?`<behold-widget feed-id="${e(d.behold_id)}"></behold-widget>`:'<p><a href="https://www.instagram.com/grijsveloke/">Volg Grijsveloke op Instagram</a></p>';
- if(p=='onderhoud')h+=txt(d.onderhoud)+'<table><tr><th>ONDERHOUD</th><th>MEDIUM</th><th>GROOT</th></tr>'+d.tabel.map(r=>`<tr><td>${e(r.taak)}</td><td>${r.medium?'✓':''}</td><td>✓</td></tr>`).join('')+'</table>';
+ let top='',h=`<h1>${M[p]}</h1>`;
+ if(p=='nieuws'){
+  top=`<section class="hero" ${d.hero?`style="background-image:linear-gradient(transparent 30%,#000a),url('${e(encodeURI(d.hero))}')"`:''}><h1>${e(d.slogan||'Herstel en wielen op maat in Anzegem')}</h1><a class="btn" href="https://wa.me/32456942686">Maak een afspraak</a></section>`;
+  h=`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div><h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`;
+ }
+ if(p=='onderhoud')h+=fotos(d.onderhoud_foto?[d.onderhoud_foto]:[])+txt(d.onderhoud)+'<table><tr><th>ONDERHOUD</th><th>MEDIUM</th><th>GROOT</th></tr>'+(d.tabel||[]).map(r=>`<tr><td>${e(r.taak)}</td><td>${r.medium?'✓':''}</td><td>✓</td></tr>`).join('')+'</table>';
  if(p=='carbon')h+=fotos(d.carbon_fotos)+txt(d.carbon)+form('Carbon herstel',true);
- if(p=='wielbouw'){let c;h+=txt(d.wielbouw)+d.wielen.map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
+ if(p=='wielbouw'){let c;h+=fotos(d.wielbouw_foto?[d.wielbouw_foto]:[])+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='contact')h+=txt(d.contact)+fotos(d.contact_fotos)+form('',false);
- document.querySelector('main').innerHTML=h;scrollTo(0,0);
+ document.querySelector('main').innerHTML=top+`<div class="w">${h}</div>`;scrollTo(0,0);
+ if(p=='nieuws'){const s=document.createElement('script');s.src='https://snapwidget.com/js/snapwidget-embed.js';document.querySelector('main').append(s)}
 }
-fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{d=j;if(d.behold_id){const s=document.createElement('script');s.type='module';s.src='https://w.behold.so/widget.js';document.head.append(s)}onhashchange=show;show()});
+fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{d=j;onhashchange=show;show()});

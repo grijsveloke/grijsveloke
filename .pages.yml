@@ -7,7 +7,11 @@ content:
     format: json
     fields:
       - {name: logo, label: Logo, type: image}
-      - {name: behold_id, label: Instagram widget (Behold feed-id), type: string}
+      - {name: hero, label: Grote sfeerfoto, type: image}
+      - {name: slogan, label: Slogan op de grote foto, type: string}
+      - {name: snapwidget_id, label: SnapWidget id (leeg = huidige), type: string}
+      - {name: onderhoud_foto, label: Foto onderhoud, type: image}
+      - {name: wielbouw_foto, label: Foto wielbouw, type: image}
       - {name: onderhoud, label: Onderhoud tekst, type: text}
       - name: tabel
         label: Onderhoudstabel
