@@ -76,6 +76,16 @@
     "/media/IMG_6931.JPG",
     "/media/IMG_7028.JPG"
   ],
+  "carbon_fotos_2": [
+    "/media/PXL_20260613_084634371.jpg",
+    "/media/PXL_20260613_085503616.jpg",
+    "/media/PXL_20260614_144326172.jpg",
+    "/media/PXL_20260614_144902793.jpg",
+    "/media/PXL_20260614_160206031.jpg",
+    "/media/PXL_20260619_160539716.jpg",
+    "/media/PXL_20260619_160543510.jpg",
+    "/media/PXL_20260619_160548526.jpg"
+  ],
   "wielbouw": "Grijsveloke is gespecialiseerd in het bouwen van wielsets, er is steeds een aanbod van nieuwe wielen. Op vraag kunnen ook nieuwe wielen samengesteld worden met persoonlijke voorkeur voor naven, spaken en velgen. Aanpassingen of herstellingen aan wielen zijn uiteraard ook mogelijk.",
   "wielen": [
     {
@@ -161,8 +171,5 @@
       "fiets": "Cube",
       "tekst": "Levert steeds een perfecte fiets af. Vind altijd zaken die niet 100% in orde zijn en communiceert deze duidelijk."
     }
-  ],
-"contact_fotos": [],
-  "carbon_fotos_2": [],
-  "carbon_fotos_3": []
+  ]
 }
