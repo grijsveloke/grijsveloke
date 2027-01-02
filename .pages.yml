@@ -22,7 +22,9 @@ content:
           - {name: taak, type: string}
           - {name: medium, label: Ook in medium, type: boolean}
       - {name: carbon, label: Carbon tekst, type: text}
-      - {name: carbon_fotos, label: Carbon foto's, type: image, list: true}
+      - {name: carbon_fotos, label: Carbon foto's (lijst 1), type: image, list: true}
+      - {name: carbon_fotos_2, label: Carbon foto's (lijst 2), type: image, list: true}
+      - {name: carbon_fotos_3, label: Carbon foto's (lijst 3), type: image, list: true}
       - {name: wielbouw, label: Wielbouw tekst, type: text}
       - name: wielen
         label: Wielen (per categorie bij elkaar houden)
