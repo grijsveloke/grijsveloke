@@ -1,4 +1,5 @@
 const M={onderhoud:'Herstellingen & onderhoud',carbon:'Carbon herstelling',wielbouw:'Handgebouwde wielen',contact:'Contact'};
+const contactBoven=`<a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a><div class="contact-details"><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></div>`;
 const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const txt=s=>e(s).split(/\n\n+/).map(b=>b.startsWith('## ')?`<h2>${b.slice(3)}</h2>`:b.startsWith('- ')?`<ul>${b.split('\n').map(l=>`<li>${l.slice(2)}</li>`).join('')}</ul>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
 const fotos=a=>`<div class="f">${(a||[]).map(f=>`<img src="${e(f)}" alt="" loading="lazy">`).join('')}</div>`;
@@ -79,7 +80,7 @@ function show(){
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
   const contactFotos=[...(Array.isArray(d.contact_fotos)?d.contact_fotos:[]),...oh];
   const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(contactFotos,'g-contact')}</section>`;
-  h=`<h1>${M[p]}</h1><a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a><div class="contact-details"><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></div>`+form('',false)+over;
+  h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
