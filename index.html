@@ -14,12 +14,16 @@ header{background:#fff;border-bottom:1px solid #2c3135}
 header a{color:#2c3135;text-decoration:none}
 header b{font:700 30px 'Barlow Condensed',sans-serif}
 header img{max-height:150px;width:auto;max-width:100%;display:block}
+.header-right{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 nav a{display:inline-block;padding:6px 0;border-bottom:3px solid transparent;font-weight:600;color:#2c3135;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem}
 nav a.on{border-color:#2c3135}
-.socials{display:inline-flex;align-items:center;gap:8px;margin-top:10px}
-.socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;background:#e6e8e5;border:1px solid #fff;color:#2c3135;text-decoration:none}
-.socials a:hover{background:#fff;color:#2c3135}
+.socials{display:inline-flex;align-items:center;gap:8px}
+header .socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;background:#f4f5f3;border:1px solid #2c3135;color:#2c3135;text-decoration:none}
+header .socials a:hover{background:#2c3135;color:#fff}
+footer .socials{margin-top:12px}
+footer .socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:6px;background:#161a1d;border:1px solid #cfd5d9;color:#fff;text-decoration:none}
+footer .socials a:hover{background:#fff;color:#161a1d}
 .socials svg{width:18px;height:18px;fill:currentColor}
 .btn{display:inline-block;background:#3a4045;color:#fff;border:1px solid #2c3135;padding:11px 20px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border-radius:6px;margin:8px 0 18px}
 .btn:hover{background:#2c3135}
@@ -38,9 +42,9 @@ button:hover{background:#2c3135}
 .card--cta::after{display:none}
 .card--cta h3{color:#2c3135;font-size:1.9rem}
 .card--cta span{display:block;font:400 15px/1.4 Barlow,sans-serif;color:#4a5157;margin-top:6px}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:28px 0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:28px 0}
 .box{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:20px 22px}
-.box h3{margin:0 0 10px;font-size:1.4rem;color:#2c3135}
+.box h3{margin:0 0 10px;font-size:1.45rem;color:#2c3135}
 .box ul{margin:0;padding-left:18px}
 .box li{margin-bottom:6px}
 .reviews{margin:28px 0}
@@ -61,15 +65,18 @@ article{border-top:2px solid #2c3135;margin:32px 0;padding-top:12px}
 .gallery img{flex:0 0 min(100%,520px);height:320px;object-fit:cover;scroll-snap-align:start;display:block;border:1px solid #2c3135;border-radius:6px}
 .gallery-nav{display:flex;gap:8px;margin-top:8px}
 .gallery-btn{padding:6px 14px;font-size:15px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #2c3135}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #2c3135;margin-top:16px}
 td,th{border-bottom:1px solid #cfd4ce;padding:10px 12px;text-align:left}
 td+td,th+th{text-align:center}
+.contact-details{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:16px 20px;margin:16px 0}
+.contact-location{margin:24px 0}
+form{margin:16px 0}
 input,textarea{display:block;width:100%;font:inherit;padding:10px 12px;margin:8px 0;border:1px solid #2c3135;border-radius:6px;background:#fff;color:#2c3135}
-footer.site-footer{background:#2c3135;color:#e8ece8;padding:32px 0}
+footer.site-footer{background:#2c3135;color:#eef2f4;padding:32px 0}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 .footer-col h3{margin:0 0 8px;font-size:1.25rem;color:#fff;text-transform:uppercase;letter-spacing:.04em}
-.footer-col p{margin:0;color:#d6dbd6}
-.footer-col a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.footer-col p{margin:0;color:#eef2f4}
+.footer-col a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
 .footer-col a:hover{border-color:#fff}
 </style></head><body>
 <header><div class="wrap header-inner"></div></header>
