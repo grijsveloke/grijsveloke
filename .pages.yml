@@ -11,7 +11,7 @@ content:
       - {name: slogan, label: Slogan op de grote foto, type: string}
       - {name: snapwidget_id, label: SnapWidget id (leeg = huidige), type: string}
       - {name: onderhoud_foto, label: Tegelfoto herstellingen & onderhoud, type: image}
-      - {name: onderhoud_fotos, label: Extra foto's Over Grijsveloke (contact), type: image, list: true}
+      - {name: onderhoud_fotos, label: Foto's herstellingen & onderhoud, type: image, list: true}
       - {name: wielbouw_foto, label: Tegelfoto handgebouwde wielen, type: image}
       - {name: onderhoud, label: Herstellingen & onderhoud tekst, type: text}
       - name: tabel
@@ -36,8 +36,7 @@ content:
           - {name: tekst, type: text}
           - {name: prijs, type: string}
           - {name: fotos, label: Foto's, type: image, list: true}
-      - {name: contact, label: Over Grijsveloke tekst (contact), type: text}
-      - {name: contact_fotos, label: Foto's Over Grijsveloke (contact), type: image, list: true}
+      - {name: contact, label: Contact tekst, type: text}
       - name: reviews
         label: Reviews van klanten
         type: object
