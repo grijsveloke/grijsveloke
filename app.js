@@ -43,6 +43,18 @@ const reviews=()=>{
  if(!list.length)return '';
  return `<section class="reviews"><h2>Wat klanten vinden</h2><div class="review-slider" id="review-slider">${renderReview(list)}</div></section>`;
 };
+const bindReviews=()=>{
+ const slider=document.getElementById('review-slider');
+ if(!slider)return;
+ const list=(d.reviews||[]).filter(r=>r&&r.tekst);
+ slider.querySelectorAll('.review-btn').forEach(b=>{
+  b.onclick=()=>{
+   reviewIdx+=Number(b.dataset.r);
+   slider.innerHTML=renderReview(list);
+   bindReviews();
+  };
+ });
+};
 let d;
 function show(){
  let p=location.hash.slice(1);if(!M[p])p='nieuws';
@@ -60,15 +72,7 @@ function show(){
  if(p=='contact')h+=txt(d.contact)+fotos(d.contact_fotos)+form('',false);
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
- const slider=document.getElementById('review-slider');
- if(slider){
-  const list=(d.reviews||[]).filter(r=>r&&r.tekst);
-  slider.querySelectorAll('.review-btn').forEach(b=>b.onclick=()=>{
-   reviewIdx+=Number(b.dataset.r);
-   slider.innerHTML=renderReview(list);
-   show();
-  });
- }
+ bindReviews();
  if(p=='nieuws'){const s=document.createElement('script');s.src='https://snapwidget.com/js/snapwidget-embed.js';document.querySelector('main').append(s)}
 }
 fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{d=j;onhashchange=show;show()});
