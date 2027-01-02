@@ -1,4 +1,5 @@
 const M={onderhoud:'Herstellingen & onderhoud',wielbouw:'Handgebouwde wielen',carbon:'Carbon herstelling',contact:'Contact'};
+const SHOW_FORMS=false;
 const contactBoven=`<a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a>`;
 const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const txt=s=>e(s).split(/\n\n+/).map(b=>b.startsWith('## ')?`<h2>${b.slice(3)}</h2>`:b.startsWith('- ')?`<ul>${b.split('\n').map(l=>`<li>${l.slice(2)}</li>`).join('')}</ul>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
@@ -76,7 +77,7 @@ function show(){
  }
  if(p=='wielbouw'){let c;h=`<h1>${M[p]}</h1>`+gallery(d.wielbouw_fotos||[],'g-wielbouw')+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='carbon'){
-  h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon-1')+gallery(d.carbon_fotos_2,'g-carbon-2')+txt(d.carbon)+form('Carbon herstel',true);
+  h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon-1')+gallery(d.carbon_fotos_2,'g-carbon-2')+txt(d.carbon)+(SHOW_FORMS?form('Carbon herstel',true):'');
  }
  if(p=='contact'){
   const lines=String(d.contact||'').split('\n');
@@ -93,10 +94,9 @@ function show(){
   }
   const mail=(topLines.find(l=>l.startsWith('e-mail:'))||'').replace(/^e-mail:\s*/i,'').trim()||'grijsveloke@gmail.com';
   const waRaw=(topLines.find(l=>l.startsWith('whatsapp:'))||'').replace(/^whatsapp:\s*/i,'').trim()||'+32 456 94 26 86';
-  const waDigits=waRaw.replace(/[^\d]/g,'');
   const boven=contactBoven+`<div class="contact-details">e-mail: ${e(mail)}<br>whatsapp: ${e(waRaw)}</div>`;
   const over=`<section class="about-grijsveloke">${txt(restLines.join('\n').trim())}${gallery(d.contact_fotos||[],'g-contact')}</section>`;
-  h=`<h1>${M[p]}</h1>`+boven+form('',false)+over;
+  h=`<h1>${M[p]}</h1>`+boven+(SHOW_FORMS?form('',false):'')+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
