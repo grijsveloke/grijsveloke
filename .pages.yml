@@ -11,9 +11,9 @@ content:
       - {name: slogan, label: Slogan op de grote foto, type: string}
       - {name: snapwidget_id, label: SnapWidget id (leeg = huidige), type: string}
       - {name: onderhoud_foto, label: Tegelfoto herstellingen & onderhoud, type: image}
-      - {name: onderhoud_fotos, label: Foto's herstellingen & onderhoud, type: image, list: true}
-      - {name: wielbouw_foto, label: Tegelfoto handgebouwde wielen, type: image}
       - {name: onderhoud, label: Herstellingen & onderhoud tekst, type: text}
+      - {name: onderhoud_fotos, label: Foto's herstellingen & onderhoud (lijst 1), type: image, list: true}
+      - {name: onderhoud_fotos_2, label: Foto's herstellingen & onderhoud (lijst 2), type: image, list: true}
       - name: tabel
         label: Onderhoudstabel
         type: object
@@ -21,11 +21,9 @@ content:
         fields:
           - {name: taak, type: string}
           - {name: medium, label: Ook in medium, type: boolean}
-      - {name: carbon, label: Carbon tekst, type: text}
-      - {name: carbon_fotos, label: Carbon foto's (lijst 1), type: image, list: true}
-      - {name: carbon_fotos_2, label: Carbon foto's (lijst 2), type: image, list: true}
-      - {name: carbon_fotos_3, label: Carbon foto's (lijst 3), type: image, list: true}
+      - {name: wielbouw_foto, label: Tegelfoto handgebouwde wielen, type: image}
       - {name: wielbouw, label: Wielbouw tekst, type: text}
+      - {name: wielbouw_fotos, label: Foto's handgebouwde wielen, type: image, list: true}
       - name: wielen
         label: Wielen (per categorie bij elkaar houden)
         type: object
@@ -36,7 +34,11 @@ content:
           - {name: tekst, type: text}
           - {name: prijs, type: string}
           - {name: fotos, label: Foto's, type: image, list: true}
+      - {name: carbon, label: Carbon tekst, type: text}
+      - {name: carbon_fotos, label: Carbon foto's (lijst 1), type: image, list: true}
+      - {name: carbon_fotos_2, label: Carbon foto's (lijst 2), type: image, list: true}
       - {name: contact, label: Contact tekst, type: text}
+      - {name: contact_fotos, label: Foto's contact, type: image, list: true}
       - name: reviews
         label: Reviews van klanten
         type: object
