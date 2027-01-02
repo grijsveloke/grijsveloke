@@ -74,11 +74,14 @@ function show(){
  if(p=='onderhoud'){
   h=`<h1>${M[p]}</h1>`+txt(d.onderhoud)+onderhoudTabel();
  }
- if(p=='carbon')h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon')+txt(d.carbon)+form('Carbon herstel',true);
+ if(p=='carbon'){
+  h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon')+gallery(d.carbon_fotos_2,'g-carbon-2')+gallery(d.carbon_fotos_3,'g-carbon-3')+txt(d.carbon)+form('Carbon herstel',true);
+ }
  if(p=='wielbouw'){let c;h=`<h1>${M[p]}</h1>`+fotos(d.wielbouw_foto?[d.wielbouw_foto]:[])+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='contact'){
+  const cf=Array.isArray(d.contact_fotos)&&d.contact_fotos.length?d.contact_fotos:[];
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
-  const contactFotos=[...(Array.isArray(d.contact_fotos)?d.contact_fotos:[]),...oh];
+  const contactFotos=cf.length?cf:oh;
   const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(contactFotos,'g-contact')}</section>`;
   h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
  }
