@@ -1,5 +1,5 @@
 const M={onderhoud:'Herstellingen & onderhoud',wielbouw:'Handgebouwde wielen',carbon:'Carbon herstelling',contact:'Contact'};
-const contactBoven=`<a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a><div class="contact-details"><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></div>`;
+const contactBoven=`<a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a>`;
 const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const txt=s=>e(s).split(/\n\n+/).map(b=>b.startsWith('## ')?`<h2>${b.slice(3)}</h2>`:b.startsWith('- ')?`<ul>${b.split('\n').map(l=>`<li>${l.slice(2)}</li>`).join('')}</ul>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
 const fotos=a=>`<div class="f">${(a||[]).map(f=>`<img src="${e(f)}" alt="" loading="lazy">`).join('')}</div>`;
@@ -79,8 +79,24 @@ function show(){
   h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon-1')+gallery(d.carbon_fotos_2,'g-carbon-2')+txt(d.carbon)+form('Carbon herstel',true);
  }
  if(p=='contact'){
-  const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(d.contact_fotos||[],'g-contact')}</section>`;
-  h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
+  const lines=String(d.contact||'').split('\n');
+  const topLines=[];
+  const restLines=[];
+  let seenHeading=false;
+  for(const l of lines){
+   if(l.startsWith('## '))seenHeading=true;
+   if(!seenHeading&&(l.startsWith('e-mail:')||l.startsWith('whatsapp:'))){
+    topLines.push(l);
+   }else{
+    restLines.push(l);
+   }
+  }
+  const mail=(topLines.find(l=>l.startsWith('e-mail:'))||'').replace(/^e-mail:\s*/i,'').trim()||'grijsveloke@gmail.com';
+  const waRaw=(topLines.find(l=>l.startsWith('whatsapp:'))||'').replace(/^whatsapp:\s*/i,'').trim()||'+32 456 94 26 86';
+  const waDigits=waRaw.replace(/[^\d]/g,'');
+  const boven=contactBoven+`<div class="contact-details"><a href="https://wa.me/${e(waDigits)}">${e(waRaw)}</a><br><a href="mailto:${e(mail)}">${e(mail)}</a></div>`;
+  const over=`<section class="about-grijsveloke">${txt(restLines.join('\n').trim())}${gallery(d.contact_fotos||[],'g-contact')}</section>`;
+  h=`<h1>${M[p]}</h1>`+boven+form('',false)+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
