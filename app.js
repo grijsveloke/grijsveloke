@@ -24,7 +24,7 @@ const renderReview=list=>{
  const i=((reviewIdx%list.length)+list.length)%list.length;
  const r=list[i];
  const meta=[r.naam||'Klant',r.fiets,r.bron].filter(Boolean).join(' · ');
- return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} /${list.length}</span></div>`:''}`;
+ return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} / ${list.length}</span></div>`:''}`;
 };
 const reviewsBox=()=>{
  const list=Array.isArray(d.reviews)?d.reviews.filter(r=>r&&r.tekst):[];
@@ -105,4 +105,11 @@ function show(){
   h=`<h1>${M[p]}</h1>`+boven+(SHOW_FORMS?form('',false):'')+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
- document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(
+ document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
+ bindReviews();
+ if(isHome){const s=document.createElement('script');s.src='https://snapwidget.com/js/snapwidget-embed.js';document.querySelector('main').append(s)}
+}
+fetch('content.json',{cache:'no-cache'})
+ .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(j=>{d=j;onhashchange=show;show();})
+ .catch(err=>{document.querySelector('main').innerHTML=`<div class="wrap w"><p>Fout bij laden van content.json: ${e(err.message)}</p></div>`;});
