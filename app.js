@@ -9,6 +9,21 @@ const gallery=(a,id)=>{
 };
 const form=(o,files)=>`<form action="https://formsubmit.co/grijsveloke@gmail.com" method="POST" ${files?'enctype="multipart/form-data"':''}><input name="Naam" placeholder="Naam" required><input type="email" name="email" placeholder="E-mail" required><input name="_subject" placeholder="Onderwerp" value="${o}"><textarea name="Bericht" placeholder="Bericht" rows="5" required></textarea>${files?"<label>foto's uploaden (samen max. 10 MB)"+[1,2,3].map(i=>`<input type="file" name="foto${i}" accept="image/*">`).join('')+'</label>':''}<button>Verzenden</button></form>`;
 const card=(k,f)=>`<a class="card" href="#${k}">${f?`<img src="${e(f)}" alt="">`:''}<h3>${M[k]} →</h3></a>`;
+const pillars=()=>`<section class="pillars">
+ <div class="box"><h3>Waarom Grijsveloke</h3><ul>
+  <li>+15 jaar ervaring op en naast de fiets</li>
+  <li>Kennis van modern én vintage</li>
+  <li>Geen verkoop, enkel herstel van alle merken</li>
+  <li>Geen bandwerk, wél maatwerk</li>
+  <li>Eerlijke prijzen — ook voor top-racefietsen zonder woekerprijzen</li>
+ </ul></div>
+ <div class="box box--muted"><h3>Eerlijk kader (voor wie niet)</h3><ul>
+  <li>Station- en schoolfietsen welkom, met eerlijk advies over waarde vs. kostprijs</li>
+  <li>Geen snelle inloop- of spoedbalie</li>
+  <li>Geen fabrieksgarantie- of terugroepclaims (via merkdealer)</li>
+  <li>Geen volledige fietsombouw naar goedkope onderdelen</li>
+ </ul></div>
+</section>`;
 let d;
 function show(){
  let p=location.hash.slice(1);if(!M[p])p='nieuws';
@@ -16,7 +31,7 @@ function show(){
  let top='',h=`<h1>${M[p]}</h1>`;
  if(p=='nieuws'){
   top=`<div class="wrap hero-wrap"><section class="hero" ${d.hero?`style="background-image:linear-gradient(transparent 30%,#000a),url('${e(encodeURI(d.hero))}')"`:''}><h1>${e(d.slogan||'Herstel en wielen op maat in Anzegem')}</h1><a class="btn" href="https://wa.me/32456942686">Maak een afspraak</a></section></div>`;
-  h=`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div><h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`;
+  h=`<h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`+pillars()+`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div>`;
  }
  if(p=='onderhoud'){
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
