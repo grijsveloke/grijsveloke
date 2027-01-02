@@ -17,6 +17,18 @@ const socials=()=>`<div class="socials" aria-label="Sociale media">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.6 6 10.5 7.2 10.5 9.2V11H8.5v3h2v7h3v-7h2.2l.4-3h-2.6V9.4c0-.3.2-.4.5-.4Z"/></svg>
  </a>
 </div>`;
+let reviewIdx=0;
+const renderReview=list=>{
+ const i=((reviewIdx%list.length)+list.length)%list.length;
+ const r=list[i];
+ const meta=[r.naam||'Klant',r.fiets,r.bron].filter(Boolean).join(' · ');
+ return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} / ${list.length}</span></div>`:''}`;
+};
+const reviewsBox=()=>{
+ const list=Array.isArray(d.reviews)?d.reviews.filter(r=>r&&r.tekst):[];
+ const body=list.length?`<div id="review-slider">${renderReview(list)}</div>`:'<p>Nog geen reviews toegevoegd.</p>';
+ return `<div class="box"><h3>Wat klanten vinden</h3>${body}</div>`;
+};
 const pillars=()=>`<section class="pillars">
  <div class="box"><h3>Waarom voor Grijsveloke kiezen</h3><ul>
   <li>Kennis van zowel moderne als vintage fietsen en alles daartussen</li>
@@ -26,25 +38,8 @@ const pillars=()=>`<section class="pillars">
   <li>Geen bandwerk, maar precisie en perfectie staan voorop</li>
   <li>Duidelijke communicatie en eerlijke prijzen</li>
  </ul></div>
- <div class="box"><h3>Eerlijk kader (voor wie niet)</h3><ul>
-  <li>Station- en schoolfietsen welkom, met eerlijk advies over waarde vs. kostprijs</li>
-  <li>Geen snelle inloop- of spoedbalie</li>
-  <li>Geen fabrieksgarantie- of terugroepclaims (via merkdealer)</li>
-  <li>Geen volledige fietsombouw naar goedkope onderdelen</li>
- </ul></div>
+ ${reviewsBox()}
 </section>`;
-let reviewIdx=0;
-const renderReview=list=>{
- const i=((reviewIdx%list.length)+list.length)%list.length;
- const r=list[i];
- const meta=[r.naam||'Klant',r.fiets,r.bron].filter(Boolean).join(' · ');
- return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} / ${list.length}</span></div>`:''}`;
-};
-const reviews=()=>{
- const list=Array.isArray(d.reviews)?d.reviews.filter(r=>r&&r.tekst):[];
- if(!list.length)return '';
- return `<section class="reviews"><h2>Wat klanten vinden</h2><div class="review-slider" id="review-slider">${renderReview(list)}</div></section>`;
-};
 const bindReviews=()=>{
  const slider=document.getElementById('review-slider');
  if(!slider)return;
@@ -73,7 +68,7 @@ function show(){
  document.querySelector('header').innerHTML=`<div class="wrap header-inner"><a href="#nieuws">${d.logo?`<img src="${e(d.logo)}" alt="Grijsveloke">`:'<b>Grijsveloke</b>'}</a><div class="header-right"><nav>${Object.keys(M).map(k=>`<a href="#${k}" class="${!isHome&&k==p?'on':''}">${M[k]}</a>`).join('')}</nav>${socials()}</div></div>`;
  let h='';
  if(isHome){
-  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="#contact"><h3>Maak een afspraak<span>Naar contact &amp; afspraak</span></h3></a></div>`+pillars()+reviews()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
+  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="#contact"><h3>CONTACT</h3></a></div>`+pillars()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
  }
  if(p=='onderhoud'){
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
@@ -82,8 +77,8 @@ function show(){
  if(p=='carbon')h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon')+txt(d.carbon)+form('Carbon herstel',true);
  if(p=='wielbouw'){let c;h=`<h1>${M[p]}</h1>`+fotos(d.wielbouw_foto?[d.wielbouw_foto]:[])+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='contact'){
-  const loc=`<section class="contact-location"><h2>Locatie</h2>${txt(d.contact)}${fotos(d.contact_fotos)}</section>`;
-  h=`<h1>${M[p]}</h1><a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak</a><div class="contact-details"><p><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></p></div>`+form('',false)+loc;
+  const loc=`<section class="contact-location"><h2>Locatie</h2>${txt(d.contact)}${gallery(d.contact_fotos,'g-contact')}</section>`;
+  h=`<h1>${M[p]}</h1><a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak</a><div class="contact-details"><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></div>`+form('',false)+loc;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
