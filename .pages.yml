@@ -39,3 +39,17 @@ content:
   label: Foto's onderhoud (fotobalk)
   type: image
   list: true
+  - name: reviews
+  label: Reviews van klanten
+  type: object
+  list: true
+  fields:
+    - name: naam
+      label: Naam of voornaam
+      type: string
+    - name: fiets
+      label: Fiets / dienst (optioneel)
+      type: string
+    - name: tekst
+      label: Review (van WhatsApp)
+      type: text
