@@ -71,8 +71,10 @@ function show(){
  if(isHome){
   h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="#contact"><h3>CONTACT<span>Maak een afspraak</span></h3></a></div>`+pillars()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
  }
- if(p=='onderhoud'){
-  h=`<h1>${M[p]}</h1>`+txt(d.onderhoud)+onderhoudTabel();
+if(p=='contact'){
+  const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
+  const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(oh,'g-contact')}</section>`;
+  h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
  }
  if(p=='carbon'){
   h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon')+gallery(d.carbon_fotos_2,'g-carbon-2')+gallery(d.carbon_fotos_3,'g-carbon-3')+txt(d.carbon)+form('Carbon herstel',true);
