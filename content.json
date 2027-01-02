@@ -1,53 +1,165 @@
 {
-  "logo": "/media/logo-grijsveloke.png",
-  "hero": "",
-  "slogan": "",
-  "snapwidget_id": "e5c5133c-2c81-43e9-979a-528059bd9427",
-  "onderhoud_foto": "/media/onderhoud-tegel.jpg",
-  "onderhoud_fotos": [],
-  "wielbouw_foto": "/media/wielbouw-tegel.jpg",
-  "onderhoud": "## Onderhoud & herstellingen\n\nOnderhoud en herstellingen van alle fietsmerken, met duidelijke afspraken vooraf.\n\n- Afstelling van schakel- en remsystemen\n- Vervangen van ketting, cassette, kabels en remblokken\n- Lagers nazien en vervangen waar nodig",
+  "logo": "/media/Gemini_Generated_Image_cf7f9863a61bb7e1.png",
+  "onderhoud_foto": "/media/IMG_1956.jpg",
+  "onderhoud_fotos": [
+    "/media/IMG_1286.JPG",
+    "/media/DSCN5731.JPG",
+    "/media/untitled2.bmp",
+    "/media/20151021_134352_Android.jpg",
+    "/media/13737562_586755671509315_7026723050606322148_o.jpg",
+    "/media/24077278959_e175476a15_b.jpg",
+    "/media/IMG_1853.JPG",
+    "/media/IMG_2238.JPG",
+    "/media/IMG_20180609_101525.jpg",
+    "/media/IMG_7692.JPG",
+    "/media/IMG_5900.JPG"
+  ],
+  "wielbouw_foto": "/media/IMG_7760.jpg",
+  "onderhoud": "Bij Grijsveloke kan je terecht voor herstellingen en onderhoud aan alle types fietsen van alle merken.\n\nElke fiets heeft vroeg of laat onderhoud nodig. Vaak wordt er te lang gewacht met het uitvoeren van onderhoud waardoor het fietsen eerst en vooral onaangenaam wordt (slepen, kraken, piepen, etc.) en er bovendien meer slijtage van de onderdelen optreedt. Afhankelijk van gebruik en weersomstandigheden, is het aangewezen om minstens 1x per jaar een onderhoudsbeurt te laten uitvoeren.\n\nGrijsveloke biedt onderhoud aan van alle fietsen in 2 onderhoudsformules (medium en groot). Het doel van een onderhoud is steeds te zorgen dat de fiets terug rijdt als nieuw, het is in de eerste plaats de staat van de fiets die bepaalt welke onderhoudsformule is aangewezen. Elke fiets kan terug op punt gezet worden.\n\nNaast onderhoud, voert Grijsveloke uiteraard ook kleine en grote herstellingen uit aan fietsen, alsook andere werkzaamheden.\n\nOnderhoud bij Grijsveloke:\n\n- Snelle service\n- Vlotte communicatie\n- Eerlijke communicatie over noodzakelijke kosten\n\nNeem contact op om een onderhoud of herstelling in te plannen.",
   "tabel": [
     {
-      "taak": "Nazicht en afstelling schakelen & remmen",
+      "taak": "poetsbeurt",
       "medium": true
     },
     {
-      "taak": "Bandenspanning en boutcontrole",
+      "taak": "derailleurpad richten",
       "medium": true
     },
     {
-      "taak": "Volledige demontage en reiniging aandrijving",
+      "taak": "remmen afstellen",
+      "medium": true
+    },
+    {
+      "taak": "schakelen afstellen",
+      "medium": true
+    },
+    {
+      "taak": "stuurinrichting en wiellagers afstellen",
+      "medium": true
+    },
+    {
+      "taak": "boutjes controleren",
+      "medium": true
+    },
+    {
+      "taak": "wielen richten",
+      "medium": true
+    },
+    {
+      "taak": "revisie aandrijving (o.a. demonteren crankstel en revisie derailleur)",
       "medium": false
     },
     {
-      "taak": "Nazicht balhoofd-, trapas- en wiellagers",
+      "taak": "mechanische schakel- en remkabels vervangen (onderdelen inbegrepen)",
       "medium": false
+    },
+    {
+      "taak": "revisie stuurinrichting",
+      "medium": false
+    },
+    {
+      "taak": "ontluchten schijfremleidingen",
+      "medium": false
+    },
+    {
+      "taak": "verslag & diagnose andere slijtage",
+      "medium": true
     }
   ],
-  "carbon": "## Carbon herstelling\n\nStructurele herstellingen van carbon frames en onderdelen met laagopbouw volgens vezelrichting.\n\n- Stuur met 3 duidelijke foto's van schade en omgeving\n- Altijd eerst inspectie en inschatting voor herstel",
+  "carbon": "Bij Grijsveloke kan je tal van carbon herstellingen laten uitvoeren\n\nHeb je een gebroken carbon frame of een gebarsten velg? De meeste breuken kunnen hersteld worden en zijn nadien minstens even sterk als voor de breuk. Iedere herstelling is anders, stuur het onderstaande formulier naar Grijsveloke met foto's voor een offerte op maat.",
   "carbon_fotos": [
-    "/media/carbon-1.jpg"
+    "/media/IMG_5634.JPG",
+    "/media/IMG_5636.JPG",
+    "/media/IMG_5638.JPG",
+    "/media/IMG_6926.JPG",
+    "/media/IMG_6923.JPG",
+    "/media/IMG_6931.JPG",
+    "/media/IMG_7028.JPG"
   ],
-  "carbon_fotos_2": [],
-  "carbon_fotos_3": [],
-  "wielbouw": "## Handgebouwde wielen\n\nWielen op maat gespaakt en afgespannen op basis van gewicht, inzet en rijstijl.",
+  "wielbouw": "Grijsveloke is gespecialiseerd in het bouwen van wielsets, er is steeds een aanbod van nieuwe wielen. Op vraag kunnen ook nieuwe wielen samengesteld worden met persoonlijke voorkeur voor naven, spaken en velgen. Aanpassingen of herstellingen aan wielen zijn uiteraard ook mogelijk.",
   "wielen": [
     {
-      "categorie": "Weg & gravel",
-      "naam": "Custom wielset",
-      "tekst": "Op maat gespaakt met gecontroleerde spaakspanning.",
-      "prijs": "Op aanvraag",
-      "fotos": []
+      "categorie": "Road",
+      "naam": "R-C56-HP5 / ROAD CARBON 56 MM DISC",
+      "tekst": "handgespaakte carbon wielen voor road\n\n- velgen: LB AR56, 56 mm hoog, glossy, tubeless\n- naven: achter: hope pro 5, voor: hope pro 5 of dynamo hub (op vraag), 24h, sapim race/cx-ray spaken, 11/12 speed Shimano HG freehub, centerlock disc",
+      "prijs": "€ 1500 incl btw"
+    },
+    {
+      "categorie": "Road",
+      "naam": "R-C40-BX106 / ROAD CARBON 40 MM DISC",
+      "tekst": "handgespaakte carbon wielen\n\n- velgen: Trigon carbon 40 mm hoog, glossy, clincher\n- naven: bitex BX106 naven 24h, sapim race spaken, 11/12 speed Shimano HG freehub, centerlock disc",
+      "prijs": "€ 695 incl btw"
+    },
+    {
+      "categorie": "Road",
+      "naam": "NEARLY NEW DT SWISS RC38 SPLINE C DB CARBON WIELEN",
+      "tekst": "Gebruikte, maar in superstaat verkerende race carbon wielen van DT Swiss.\n\n- velgen: DT Swiss 38 mm, clincher\n- naven: DT 240s naven, 24h, 11/12 speed Shimano HG freehub, centerlock disc\n- inclusief banden",
+      "prijs": "€ 750 incl btw"
+    },
+    {
+      "categorie": "E-bike road",
+      "naam": "eR-C56-250W / ROAD CARBON 56 MM DISC",
+      "tekst": "handgespaakte carbon wielen voor road met elektrische ondersteuning\n\n- velgen: LB AR56, 56 mm hoog, glossy, tubeless\n- naven: achter: achter: 250W motor, voor: hope pro 5 of dynamo hub (op vraag), 28h/24h, sapim race/cx-ray spaken, 11/12 speed Shimano HG freehub, centerlock disc",
+      "prijs": "prijs op aanvraag"
+    },
+    {
+      "categorie": "Cyclocross",
+      "naam": "CX-LB45-HP5 / CYCLOCROSS CARBON RETRO 45 DISC",
+      "tekst": "Unieke handgespaakte carbon wielen in retro stijl met shiny zilverkleurige naven en spaken, en glossy carbon velgen. De velgen zijn extra stevig uitgevoerd specifiek voor cyclocross\n\n- velgen: Light Bicycle 45 mm, glossy, tube velg, disc, opm: heavy duty velgen voor cyclocross\n- naven: Hope Pro 5 naven 24h, sapim D-light spaken, polished silver, 11/12 speed, shimano freehub, andere freehub mogelijk (SRAM XDR), centerlock disc bevestiging, gewicht = 1.70 kg\n\nopmerking: prijzen zijn steeds voor wielset (voor- en achterwiel) zonder banden, cassette of schijven\n\nopmerking: bij aankoop van een tweede cx wielset inclusief tubes, is het lijmen van het tweede paar tubes gratis  (twv 70 euo), voorraad tubes: zie hieronder",
+      "prijs": "€ 1250 incl btw"
+    },
+    {
+      "categorie": "Cyclocross",
+      "naam": "CX-AL22-JX219 / CYCLOCROSS ALUMINUM DISC",
+      "tekst": "Bombproof handgespaakte aluminium cx wielen, maar toch bijna even licht als carbon wielen\n\n- velgen: aluminium, 22mm hoog, tube velg, disc uitvoering\n- naven: Javax  M219 naven 28h, sapim race spaken, 11/12 speed, shimano freehub, andere freehub mogelijk, centerlock disc bevestiging, gewicht = 1.75 kg\n\nopmerking: prijzen zijn steeds voor wielset (voor- en achterwiel) zonder banden, cassette of schijven\n\nopmerking: bij aankoop van een tweede cx wielset inclusief tubes, is het lijmen van het tweede paar tubes gratis  (twv 70 euo), voorraad tubes: zie hieronder",
+      "prijs": "€ 395 incl btw"
+    },
+    {
+      "categorie": "Cyclocross",
+      "naam": "VOORRAAD CROSS TUBES:",
+      "tekst": "De belangrijkste modellen van dugast en challenge zijn op voorraad. Van challenge is vaak zowel de klassieke (pro) als team edition (wit of rode) versie beschikbaar. Alle tubes zijn 33 mm breed. Voor alle modellen en voorraad, zie tabel.\n\nZie tabel voor actuele voorraad en prijzen:\n\n- challenge pro (klassieke skinwall look) = 65 euro per tube\n- challenge team edition (wit) = 80 euro per tube\n- dugast/challenge team edition (rood) = 95 euro per tube\n\nopm: tubes zijn in eerste plaats voorbehouden voor verkoop samen met cx wielen. De tubes kunnen ook apart aangekocht worden mits meerprijs van 10 euro/stuk.",
+      "prijs": "€ 65/80/95 per tube incl btw"
+    },
+    {
+      "categorie": "Cyclocross",
+      "naam": "LIJMEN VAN CROSS TUBES:",
+      "tekst": "lijmen van tubes = 35 euro per tube\n\nopmerking: het lijmen van crosstubes is een tijdrovend, maar cruciaal werkje, want de tube mag niet loskomen van de velg. Bij dit lijmproces ligt de tube kaarsrecht, zijn er geen lijmresten en kan gegarandeerd worden dat de tube niet zal loskomen van de velg.",
+      "prijs": "€ 35 per tube incl btw"
+    },
+    {
+      "categorie": "Gravel",
+      "naam": "G-C36-HP5 / GRAVEL CARBON 36 MM DISC",
+      "tekst": "handgespaakte carbon wielen voor gravelbike\n\n- velgen: LB AR36 carbon 36 mm hoog, 650B, glossy, tubeless\n- naven: hope pro 5 naven 36h, sapim race spaken, 11/12 speed Shimano HG freehub of singlespeed mogelijk, centerlock disc",
+      "prijs": "€ 1250 incl btw"
+    },
+    {
+      "categorie": "E-bike gravel",
+      "naam": "G-C36-250W / GRAVEL CARBON 36 MM DISC",
+      "tekst": "handgespaakte carbon wielen met elektrische ondersteuning voor gravelbike, MTB ook mogelijk. Meer info en prijzen op aanvraag.\n\n- velgen: LB AR36 carbon 36 mm hoog, 650B, glossy, tubeless\n- naven: achter: 250W motor, voor: hope pro 5, 36h, sapim race/CX-ray spaken, 11/12 speed Shimano HG freehub, centerlock disc",
+      "prijs": "prijs op aanvraag"
     }
   ],
-  "contact": "Werkplaats in centrum Gijzelbrechtegem (Anzegem), enkel open op afspraak.",
-  "contact_fotos": [],
+  "contact": "e-mail: grijsveloke@gmail.com\nwhatsapp: +32 456 94 26 86\n\n## LOCATIE & OPENINGSTIJDEN\n\ncentrum Gijzelbrechtegem (Anzegem)\n\nopen op afspraak na contact via contactformulier, mail of whatsapp\n\n## OVER GRIJSVELOKE\n\nNaar de betekenis van de naam 'Grijsveloke' hoef je niet ver te zoeken: het heeft met velo's te maken en we zijn gevestigd in Gijzelbrechtegem (= Grijsloke in de volksmond).\n\nIn tegenstelling tot mijn klasgenootjes die koers maar saai vonden, had ik de wielermicrobe al heel vroeg te pakken. Bij de onthaalmoeder keek ik naar de koers op tv en op mijn veertiende reed ik mijn eerste cyclocross wedstrijdjes, een hobby werd al snel een passie. Vandaag ben ik nog steeds actief in competitie op amateur niveau.\n\nMijn eerste koersfiets was een veel te grote Eddy Merckx met campagnolo onderdelen, veel meer wist ik er niet over. Al snel kwam er meer interesse in het materiaal, sleutelen aan de fiets werd minstens even leuk als er mee rijden. Nu mag er geen fiets meer voorbij komen zonder dat ik (bijna) alles heb gezien...of gehoord.\n\nTijdens mijn studies volgde ik tal van opleidingen (carbon herstel, braseren en tig lassen van stalen en aluminium frames, elektrische fietsen, etc.), ondertussen heb ik reeds meer dan 10 jaar ervaring met het sleutelen aan fietsen. Bij Grijsveloke kan je terecht voor herstellingen en onderhoud aan alle fietsen met focus op racefietsen, gravel, cyclocross en mtb fietsen, ook voor herstellingen of restauratie van vintage (race)fietsen kan je bij mij terecht.\n\nNaast onderhoud en herstellingen, ben ik mij door de jaren heen gaan specialiseren in het bouwen van handgespaakte wielsets en voer ik ook carbon herstellingen uit.\n\nGrijsveloke is een werkplaats waar je kan langskomen na het maken van een afspraak via het contactformulier, mail of whatsapp, ik ben steeds bereikbaar tijdens de week 's avonds en tijdens de weekends.",
   "reviews": [
     {
-      "naam": "Klant",
-      "fiets": "Racefiets",
-      "tekst": "Duidelijke communicatie en strak afgesteld."
+      "naam": "Steven",
+      "fiets": "Giant",
+      "tekst": "Oudere koersfiets binnengebracht, het is een droom hoe hij nu terug rijdt!"
+    },
+    {
+      "naam": "Ian",
+      "fiets": "Stromer ebike",
+      "tekst": "Rijdt als een nieuwe en geen krakend geluid meer!"
+    },
+    {
+      "naam": "Jeroen",
+      "fiets": "occasie frame",
+      "tekst": "Een tweedehands onderdeel gekocht, heel vriendelijk, toont heel veel kennis van zaken en zeer eerlijk!"
+    },
+    {
+      "naam": "Pieter",
+      "fiets": "Cube",
+      "tekst": "Levert steeds een perfecte fiets af. Vind altijd zaken die niet 100% in orde zijn en communiceert deze duidelijk."
     }
   ]
 }
