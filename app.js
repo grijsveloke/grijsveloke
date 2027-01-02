@@ -25,21 +25,31 @@ const pillars=()=>`<section class="pillars">
   <li>Geen bandwerk, wél maatwerk</li>
   <li>Eerlijke prijzen — ook voor top-racefietsen zonder woekerprijzen</li>
  </ul></div>
- <div class="box box--muted"><h3>Eerlijk kader (voor wie niet)</h3><ul>
+ <div class="box"><h3>Eerlijk kader (voor wie niet)</h3><ul>
   <li>Station- en schoolfietsen welkom, met eerlijk advies over waarde vs. kostprijs</li>
   <li>Geen snelle inloop- of spoedbalie</li>
   <li>Geen fabrieksgarantie- of terugroepclaims (via merkdealer)</li>
   <li>Geen volledige fietsombouw naar goedkope onderdelen</li>
  </ul></div>
 </section>`;
-const reviews=()=>Array.isArray(d.reviews)&&d.reviews.length?`<section class="reviews"><h2>Wat klanten vinden</h2><div class="reviews-grid">${d.reviews.map(r=>`<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(r.naam||'Klant')}${r.fiets?` · ${e(r.fiets)}`:''}</footer></blockquote>`).join('')}</div></section>`:'';
+let reviewIdx=0;
+const renderReview=list=>{
+ const i=((reviewIdx%list.length)+list.length)%list.length;
+ const r=list[i];
+ return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(r.naam||'Klant')}${r.fiets?` · ${e(r.fiets)}`:''}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} / ${list.length}</span></div>`:''}`;
+};
+const reviews=()=>{
+ const list=Array.isArray(d.reviews)?d.reviews.filter(r=>r&&r.tekst):[];
+ if(!list.length)return '';
+ return `<section class="reviews"><h2>Wat klanten vinden</h2><div class="review-slider" id="review-slider">${renderReview(list)}</div></section>`;
+};
 let d;
 function show(){
  let p=location.hash.slice(1);if(!M[p])p='nieuws';
  document.querySelector('header').innerHTML=`<div class="wrap header-inner"><a href="#nieuws">${d.logo?`<img src="${e(d.logo)}" alt="Grijsveloke">`:'<b>Grijsveloke</b>'}</a><div class="header-right"><nav>${Object.keys(M).map(k=>`<a href="#${k}" class="${k==p?'on':''}">${M[k]}</a>`).join('')}</nav>${socials()}</div></div>`;
  let h=`<h1>${M[p]}</h1>`;
  if(p=='nieuws'){
-  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="https://wa.me/32456942686" target="_blank" rel="noopener"><h3>Maak een afspraak<span>Via WhatsApp · open op afspraak</span></h3></a></div>`+pillars()+reviews()+`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div>`;
+  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="https://wa.me/32456942686" target="_blank" rel="noopener"><h3>Maak een afspraak<span>Via WhatsApp · open op afspraak</span></h3></a></div>`+pillars()+reviews()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
  }
  if(p=='onderhoud'){
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
@@ -50,6 +60,15 @@ function show(){
  if(p=='contact')h+=txt(d.contact)+fotos(d.contact_fotos)+form('',false);
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
  document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
+ const slider=document.getElementById('review-slider');
+ if(slider){
+  const list=(d.reviews||[]).filter(r=>r&&r.tekst);
+  slider.querySelectorAll('.review-btn').forEach(b=>b.onclick=()=>{
+   reviewIdx+=Number(b.dataset.r);
+   slider.innerHTML=renderReview(list);
+   show();
+  });
+ }
  if(p=='nieuws'){const s=document.createElement('script');s.src='https://snapwidget.com/js/snapwidget-embed.js';document.querySelector('main').append(s)}
 }
 fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{d=j;onhashchange=show;show()});
