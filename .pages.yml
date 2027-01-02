@@ -11,6 +11,7 @@ content:
       - {name: slogan, label: Slogan op de grote foto, type: string}
       - {name: snapwidget_id, label: SnapWidget id (leeg = huidige), type: string}
       - {name: onderhoud_foto, label: Foto onderhoud, type: image}
+      - {name: onderhoud_fotos, label: Foto's onderhoud (fotobalk), type: image, list: true}
       - {name: wielbouw_foto, label: Foto wielbouw, type: image}
       - {name: onderhoud, label: Onderhoud tekst, type: text}
       - name: tabel
@@ -35,21 +36,11 @@ content:
           - {name: fotos, label: Foto's, type: image, list: true}
       - {name: contact, label: Contact tekst, type: text}
       - {name: contact_fotos, label: Contact foto's, type: image, list: true}
-      - name: onderhoud_fotos
-  label: Foto's onderhoud (fotobalk)
-  type: image
-  list: true
-  - name: reviews
-  label: Reviews van klanten
-  type: object
-  list: true
-  fields:
-    - name: naam
-      label: Naam of voornaam
-      type: string
-    - name: fiets
-      label: Fiets / dienst (optioneel)
-      type: string
-    - name: tekst
-      label: Review (van WhatsApp)
-      type: text
+      - name: reviews
+        label: Reviews van klanten
+        type: object
+        list: true
+        fields:
+          - {name: naam, label: Naam of voornaam, type: string}
+          - {name: fiets, label: Fiets / dienst (optioneel), type: string}
+          - {name: tekst, label: Review (van WhatsApp), type: text}
