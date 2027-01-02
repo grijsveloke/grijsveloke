@@ -94,7 +94,7 @@ function show(){
   const mail=(topLines.find(l=>l.startsWith('e-mail:'))||'').replace(/^e-mail:\s*/i,'').trim()||'grijsveloke@gmail.com';
   const waRaw=(topLines.find(l=>l.startsWith('whatsapp:'))||'').replace(/^whatsapp:\s*/i,'').trim()||'+32 456 94 26 86';
   const waDigits=waRaw.replace(/[^\d]/g,'');
-  const boven=contactBoven+`<div class="contact-details"><a href="https://wa.me/${e(waDigits)}">${e(waRaw)}</a><br><a href="mailto:${e(mail)}">${e(mail)}</a></div>`;
+  const boven=contactBoven+`<div class="contact-details">e-mail: ${e(mail)}<br>whatsapp: ${e(waRaw)}</div>`;
   const over=`<section class="about-grijsveloke">${txt(restLines.join('\n').trim())}${gallery(d.contact_fotos||[],'g-contact')}</section>`;
   h=`<h1>${M[p]}</h1>`+boven+form('',false)+over;
  }
