@@ -25,7 +25,7 @@ footer .socials{margin-top:12px}
 footer .socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:6px;background:#161a1d;border:1px solid #cfd5d9;color:#fff;text-decoration:none}
 footer .socials a:hover{background:#fff;color:#161a1d}
 .socials svg{width:18px;height:18px;fill:currentColor}
-.btn{display:inline-block;background:#3a4045;color:#fff;border:1px solid #2c3135;padding:11px 20px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border-radius:6px;margin:8px 0 18px}
+.btn{display:inline-block;background:#3a4045;color:#fff;border:1px solid #2c3135;padding:11px 20px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border-radius:6px;margin:8px 0 12px}
 .btn:hover{background:#2c3135}
 button{display:inline-block;background:#4a5157;color:#fff;border:1px solid #2c3135;padding:11px 20px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border-radius:6px}
 button:hover{background:#2c3135}
@@ -41,6 +41,7 @@ button:hover{background:#2c3135}
 .card--cta{background:#fff;border:1px solid #2c3135;align-items:center;justify-content:center;text-align:center}
 .card--cta::after{display:none}
 .card--cta h3{color:#2c3135;font-size:1.9rem;text-transform:uppercase;letter-spacing:.03em}
+.card--cta span{display:block;font:400 16px/1.4 Barlow,sans-serif;color:#4a5157;margin-top:6px;text-transform:none;letter-spacing:0}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:28px 0}
 .box{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
 .box h3{margin:0 0 12px;font-size:1.45rem;color:#2c3135;text-transform:uppercase;letter-spacing:.02em}
@@ -58,16 +59,17 @@ article{border-top:2px solid #2c3135;margin:32px 0;padding-top:12px}
 .f{display:flex;gap:8px;overflow-x:auto}
 .f img{height:300px;max-width:85vw;object-fit:cover;border:1px solid #2c3135;border-radius:6px}
 .gallery-wrap{position:relative;margin:16px 0}
-.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.gallery::-webkit-scrollbar{display:none}
 .gallery img{flex:0 0 min(100%,520px);height:320px;object-fit:cover;scroll-snap-align:start;display:block;border:1px solid #2c3135;border-radius:6px}
 .gallery-nav{display:flex;gap:8px;margin-top:8px}
 .gallery-btn{padding:6px 14px;font-size:15px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #2c3135;margin-top:16px}
 td,th{border-bottom:1px solid #cfd4ce;padding:10px 12px;text-align:left}
 td+td,th+th{text-align:center}
-.contact-details{margin:12px 0 18px}
+.contact-details{margin:4px 0 20px}
 .contact-details a{color:#2c3135}
-.contact-location{margin:24px 0}
+.about-grijsveloke{margin:32px 0 0}
 form{margin:16px 0}
 input,textarea{display:block;width:100%;font:inherit;padding:10px 12px;margin:8px 0;border:1px solid #2c3135;border-radius:6px;background:#fff;color:#2c3135}
 footer.site-footer{background:#2c3135;color:#eef2f4;padding:32px 0}
