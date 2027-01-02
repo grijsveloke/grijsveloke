@@ -35,3 +35,7 @@ content:
           - {name: fotos, label: Foto's, type: image, list: true}
       - {name: contact, label: Contact tekst, type: text}
       - {name: contact_fotos, label: Contact foto's, type: image, list: true}
+      - name: onderhoud_fotos
+  label: Foto's onderhoud (fotobalk)
+  type: image
+  list: true
