@@ -7,8 +7,8 @@
 body{margin:0;font:17px/1.6 Barlow,sans-serif;background:#e6e8e5;color:#2c3135}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.1;color:#2c3135}
-h1{font-size:clamp(2.2rem,5.5vw,3.6rem);margin:0 0 16px}
-h2{font-size:1.9rem;margin:32px 0 14px;letter-spacing:.02em}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);margin:0 0 16px;text-transform:uppercase;letter-spacing:.03em}
+h2{font-size:1.9rem;margin:32px 0 14px;letter-spacing:.02em;text-transform:uppercase}
 header{background:#fff;border-bottom:1px solid #2c3135}
 .header-inner{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:12px 0}
 header a{color:#2c3135;text-decoration:none}
@@ -40,15 +40,12 @@ button:hover{background:#2c3135}
 .card h3{position:relative;z-index:1;margin:0;padding:20px 22px;font-size:1.65rem;color:#fff}
 .card--cta{background:#fff;border:1px solid #2c3135;align-items:center;justify-content:center;text-align:center}
 .card--cta::after{display:none}
-.card--cta h3{color:#2c3135;font-size:1.9rem}
-.card--cta span{display:block;font:400 15px/1.4 Barlow,sans-serif;color:#4a5157;margin-top:6px}
+.card--cta h3{color:#2c3135;font-size:1.9rem;text-transform:uppercase;letter-spacing:.03em}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:28px 0}
-.box{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:20px 22px}
-.box h3{margin:0 0 10px;font-size:1.45rem;color:#2c3135}
+.box{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.box h3{margin:0 0 12px;font-size:1.45rem;color:#2c3135;text-transform:uppercase;letter-spacing:.02em}
 .box ul{margin:0;padding-left:18px}
 .box li{margin-bottom:6px}
-.reviews{margin:28px 0}
-.review-slider{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:20px 22px}
 .review{margin:0}
 .review p{margin:0 0 12px;color:#2c3135}
 .review footer{background:none;color:#4a5157;padding:0;font-size:.92rem;font-weight:600}
@@ -68,7 +65,8 @@ article{border-top:2px solid #2c3135;margin:32px 0;padding-top:12px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #2c3135;margin-top:16px}
 td,th{border-bottom:1px solid #cfd4ce;padding:10px 12px;text-align:left}
 td+td,th+th{text-align:center}
-.contact-details{background:#fff;border:1px solid #2c3135;border-radius:6px;padding:16px 20px;margin:16px 0}
+.contact-details{margin:12px 0 18px}
+.contact-details a{color:#2c3135}
 .contact-location{margin:24px 0}
 form{margin:16px 0}
 input,textarea{display:block;width:100%;font:inherit;padding:10px 12px;margin:8px 0;border:1px solid #2c3135;border-radius:6px;background:#fff;color:#2c3135}
