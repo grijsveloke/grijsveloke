@@ -1,4 +1,4 @@
-const M={onderhoud:'Herstellingen & onderhoud',carbon:'Carbon herstelling',wielbouw:'Handgebouwde wielen',contact:'Contact'};
+const M={onderhoud:'Herstellingen & onderhoud',wielbouw:'Handgebouwde wielen',carbon:'Carbon herstelling',contact:'Contact'};
 const contactBoven=`<a class="btn" href="https://wa.me/32456942686" target="_blank" rel="noopener">Maak een afspraak via WhatsApp</a><div class="contact-details"><a href="https://wa.me/32456942686">+32 456 94 26 86</a><br><a href="mailto:grijsveloke@gmail.com">grijsveloke@gmail.com</a></div>`;
 const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const txt=s=>e(s).split(/\n\n+/).map(b=>b.startsWith('## ')?`<h2>${b.slice(3)}</h2>`:b.startsWith('- ')?`<ul>${b.split('\n').map(l=>`<li>${l.slice(2)}</li>`).join('')}</ul>`:`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
@@ -69,22 +69,17 @@ function show(){
  document.querySelector('header').innerHTML=`<div class="wrap header-inner"><a href="#nieuws">${d.logo?`<img src="${e(d.logo)}" alt="Grijsveloke">`:'<b>Grijsveloke</b>'}</a><div class="header-right"><nav>${Object.keys(M).map(k=>`<a href="#${k}" class="${!isHome&&k==p?'on':''}">${M[k]}</a>`).join('')}</nav>${socials()}</div></div>`;
  let h='';
  if(isHome){
-  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}<a class="card card--cta" href="#contact"><h3>CONTACT<span>Maak een afspraak</span></h3></a></div>`+pillars()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
+  h=`<div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('wielbouw',d.wielbouw_foto)}${card('carbon',(d.carbon_fotos||[])[0])}<a class="card card--cta" href="#contact"><h3>CONTACT<span>Maak een afspraak</span></h3></a></div>`+pillars()+`<div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px;margin-top:28px"></div>`;
  }
-if(p=='contact'){
-  const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
-  const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(oh,'g-contact')}</section>`;
-  h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
+ if(p=='onderhoud'){
+  h=`<h1>${M[p]}</h1>`+gallery(d.onderhoud_fotos,'g-onderhoud-1')+gallery(d.onderhoud_fotos_2,'g-onderhoud-2')+txt(d.onderhoud)+onderhoudTabel();
  }
+ if(p=='wielbouw'){let c;h=`<h1>${M[p]}</h1>`+gallery(d.wielbouw_fotos||[],'g-wielbouw')+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='carbon'){
-  h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon')+gallery(d.carbon_fotos_2,'g-carbon-2')+gallery(d.carbon_fotos_3,'g-carbon-3')+txt(d.carbon)+form('Carbon herstel',true);
+  h=`<h1>${M[p]}</h1>`+gallery(d.carbon_fotos,'g-carbon-1')+gallery(d.carbon_fotos_2,'g-carbon-2')+txt(d.carbon)+form('Carbon herstel',true);
  }
- if(p=='wielbouw'){let c;h=`<h1>${M[p]}</h1>`+fotos(d.wielbouw_foto?[d.wielbouw_foto]:[])+txt(d.wielbouw)+(d.wielen||[]).map(w=>(c!=w.categorie?`<h2>${e(c=w.categorie)}</h2>`:'')+`<article><h3>${e(w.naam)}</h3>${fotos(w.fotos)}${txt(w.tekst)}<p><b>${e(w.prijs)}</b></p></article>`).join('')}
  if(p=='contact'){
-  const cf=Array.isArray(d.contact_fotos)&&d.contact_fotos.length?d.contact_fotos:[];
-  const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
-  const contactFotos=cf.length?cf:oh;
-  const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(contactFotos,'g-contact')}</section>`;
+  const over=`<section class="about-grijsveloke"><h2>Over Grijsveloke</h2>${txt(d.contact)}${gallery(d.contact_fotos||[],'g-contact')}</section>`;
   h=`<h1>${M[p]}</h1>`+contactBoven+form('',false)+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
