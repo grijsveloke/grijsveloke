@@ -31,7 +31,7 @@ function show(){
  let top='',h=`<h1>${M[p]}</h1>`;
  if(p=='nieuws'){
   top=`<div class="wrap hero-wrap"><section class="hero" ${d.hero?`style="background-image:linear-gradient(transparent 30%,#000a),url('${e(encodeURI(d.hero))}')"`:''}><h1>${e(d.slogan||'Herstel en wielen op maat in Anzegem')}</h1><a class="btn" href="https://wa.me/32456942686">Maak een afspraak</a></section></div>`;
-  h=`<h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`+pillars()+`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div>`;
+  h=`<h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`+pillars()+h=`<h2>Diensten</h2><div class="cards">${card('onderhoud',d.onderhoud_foto)}${card('carbon',(d.carbon_fotos||[])[0])}${card('wielbouw',d.wielbouw_foto)}</div>`+pillars()+reviews()+`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div>`;`<h2>Nieuws</h2><div class="snapwidget-embed" data-widget-id="${e(d.snapwidget_id||'e5c5133c-2c81-43e9-979a-528059bd9427')}" style="aspect-ratio:765/510;padding-bottom:22px"></div>`;
  }
  if(p=='onderhoud'){
   const oh=Array.isArray(d.onderhoud_fotos)&&d.onderhoud_fotos.length?d.onderhoud_fotos:(d.onderhoud_foto?[d.onderhoud_foto]:[]);
