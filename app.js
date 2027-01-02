@@ -24,7 +24,7 @@ const renderReview=list=>{
  const i=((reviewIdx%list.length)+list.length)%list.length;
  const r=list[i];
  const meta=[r.naam||'Klant',r.fiets,r.bron].filter(Boolean).join(' · ');
- return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} / ${list.length}</span></div>`:''}`;
+ return `<blockquote class="review"><p>${e(r.tekst)}</p><footer>${e(meta)}</footer></blockquote>${list.length>1?`<div class="review-nav"><button type="button" class="review-btn" data-r="-1" aria-label="Vorige review">←</button><button type="button" class="review-btn" data-r="1" aria-label="Volgende review">→</button><span class="review-count">${i+1} /${list.length}</span></div>`:''}`;
 };
 const reviewsBox=()=>{
  const list=Array.isArray(d.reviews)?d.reviews.filter(r=>r&&r.tekst):[];
@@ -56,11 +56,17 @@ const bindReviews=()=>{
 };
 const onderhoudTabel=()=>{
  const rows=Array.isArray(d.tabel)?d.tabel:[];
+ const extra=Array.isArray(d.onderhoud_extra)?d.onderhoud_extra:[];
  const hMed=d.prijs_medium?`<br><small>${e(d.prijs_medium)}</small>`:'';
  const hGroot=d.prijs_groot?`<br><small>${e(d.prijs_groot)}</small>`:'';
  const prijsRows=d.onderhoud_prijzen?txt(d.onderhoud_prijzen):'';
- const tableHtml=rows.length?`<table><tr><th>ONDERHOUD</th><th>MEDIUM${hMed}</th><th>GROOT${hGroot}</th></tr>${rows.map(r=>`<tr><td>${e(r.taak)}</td><td>${r.medium?'✓':''}</td><td>✓</td></tr>`).join('')}${d.prijs?`<tr><td><b>Richtprijs</b></td><td colspan="2"><b>${e(d.prijs)}</b></td></tr>`:''}</table>`:'';
- return prijsRows+tableHtml;
+ const incMed=d.onderdelen_medium||'';
+ const incGroot=d.onderdelen_groot||'';
+ const incRow=(incMed||incGroot)?`<tr><td>inbegrepen onderdelen</td><td>${e(incMed)}</td><td>${e(incGroot)}</td></tr>`:'';
+ const prijsRow=(d.prijs_medium||d.prijs_groot||d.prijs)?`<tr><td><b>PRIJS (exclusief andere onderdelen)</b></td><td><b>${e(d.prijs_medium||d.prijs||'')}</b></td><td><b>${e(d.prijs_groot||d.prijs||'')}</b></td></tr>`:'';
+ const tableHtml=rows.length?`<table><tr><th>ONDERHOUD</th><th>MEDIUM${hMed}</th><th>GROOT${hGroot}</th></tr>${rows.map(r=>`<tr><td>${e(r.taak)}</td><td>${r.medium?'✓':''}</td><td>✓</td></tr>`).join('')}${incRow}${prijsRow}</table>`:'';
+ const extraHtml=extra.length?`<table><tr><th>HERSTELLINGEN EN ANDERE</th></tr>${extra.map(x=>`<tr><td>${e(x)}</td></tr>`).join('')}</table>`:'';
+ return prijsRows+tableHtml+extraHtml;
 };
 let d;
 function show(){
@@ -99,8 +105,4 @@ function show(){
   h=`<h1>${M[p]}</h1>`+boven+(SHOW_FORMS?form('',false):'')+over;
  }
  document.querySelector('main').innerHTML=`<div class="wrap w">${h}</div>`;scrollTo(0,0);
- document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(el)el.scrollBy({left:Number(b.dataset.d)*540,behavior:'smooth'})});
- bindReviews();
- if(isHome){const s=document.createElement('script');s.src='https://snapwidget.com/js/snapwidget-embed.js';document.querySelector('main').append(s)}
-}
-fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{d=j;onhashchange=show;show()});
+ document.querySelectorAll('.gallery-btn').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.g);if(
