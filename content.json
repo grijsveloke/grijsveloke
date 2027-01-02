@@ -14,6 +14,10 @@
     "/media/IMG_2020.jpg",
     "/media/IMG_2427.jpg"
   ],
+  "onderdelen_medium": "reinigingsmiddel, vet & smeerolie",
+  "onderdelen_groot": "reinigingsmiddel, vet, smeerolie en kabels",
+  "prijs_medium": "€ 80",
+  "prijs_groot": "€ 160",
   "tabel": [
     {
       "taak": "poetsbeurt",
@@ -63,6 +67,17 @@
       "taak": "verslag & diagnose andere slijtage",
       "medium": true
     }
+  ],
+  "onderhoud_extra": [
+    "alle kleine en grote herstellingen",
+    "opbouw frame met nieuwe groepset",
+    "tubeless maken van banden",
+    "(custom) wielbouw",
+    "carbon herstel",
+    "restauratie vintage (race)fietsen",
+    "ombouw naar singlespeed/fixie",
+    "advies aankoop tweedehands fiets",
+    "ombouw naar ebike"
   ],
   "wielbouw_foto": "/media/IMG_7760.jpg",
   "wielbouw": "Grijsveloke is gespecialiseerd in het bouwen van wielsets, er is steeds een aanbod van nieuwe wielen. Op vraag kunnen ook nieuwe wielen samengesteld worden met persoonlijke voorkeur voor naven, spaken en velgen. Aanpassingen of herstellingen aan wielen zijn uiteraard ook mogelijk.",
